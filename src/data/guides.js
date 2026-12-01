@@ -41,23 +41,28 @@ Step-by-step instructions go here.
     title_ar: "كيف تضيف مهارات لـ Claude", // Arabic title
     title_en: "How to add Skills to Claude", // English title
     excerpt: "فعّل المهارات الجاهزة أو ارفع مهارتك الخاصة في تطبيق Claude من الإعدادات، بدون أي برمجة.", // summary
-    body: `## قبل ما تبدأ
-المهارات تشتغل داخل بيئة تشغيل الأكواد في Claude، فلازم تكون مفعّلة.
+    body: `المهارة تعلّم Claude يسوي شغلة معيّنة بطريقتك. هذي الخطوات من تطبيق Claude على الكمبيوتر (نفس الشي على المتصفح).
 
-1. افتح Claude وروح إلى Settings ثم Capabilities.
-2. فعّل خيار Code execution and file creation (في الإعدادات الجديدة اسمه Create and edit files).
+## ١. افتح الإعدادات
+1. اضغط على اسمك تحت في الزاوية.
+2. اختر Settings. أو اختصرها بـ Cmd + فاصلة على الماك.
+![اضغط اسمك ثم Settings](/guides/skills-1-settings.png)
 
-## فعّل المهارات الجاهزة
-1. روح إلى Customize ثم Skills.
-2. بتشوف قائمة مهارات جاهزة من Anthropic، مثل إنشاء ملفات PowerPoint وExcel.
-3. شغّل المهارة اللي تبيها من الزر اللي جنبها.
+## ٢. فعّل إنشاء الملفات
+المهارات تحتاج هذا الخيار شغّال، لأنها تشتغل داخل بيئة تشغيل الأكواد.
+1. من القائمة اختر Capabilities.
+2. شغّل خيار Create and edit files (في النسخ القديمة اسمه Code execution and file creation).
+![Capabilities ثم شغّل Create and edit files](/guides/skills-2-capabilities.png)
 
-## ارفع مهارتك الخاصة
-1. جهّز مجلد المهارة وفيه ملف SKILL.md.
-2. اضغط المجلد كملف ZIP.
-3. في Customize ثم Skills اضغط زر + ثم Create skill.
-4. اختر Upload a skill وارفع ملف الـ ZIP.
-5. المهارة تطلع في قائمتك، وتقدر تشغّلها أو توقفها متى ما تبي.
+## ٣. افتح المهارات
+1. من نفس القائمة اختر Plugins.
+2. اضغط تبويب Skills فوق، بتشوف كل مهاراتك وتقدر تشغّلها أو توقفها.
+![Plugins ثم تبويب Skills](/guides/skills-3-plugins.png)
+
+## ٤. أضف مهارتك الخاصة
+1. جهّز مجلد المهارة وفيه ملف SKILL.md، واضغطه كملف ZIP.
+2. في صفحة المهارات، اضغط زر إضافة مهارة واختر Upload a skill.
+3. ارفع ملف الـ ZIP، والمهارة بتطلع في قائمتك.
 
 ## كيف أستخدمها؟
 ما تحتاج تناديها. اطلب طلبك عادي، وClaude يختار المهارة المناسبة لحاله. مثلًا: «سوّ لي عرض PowerPoint عن نتائج الربع الثالث».

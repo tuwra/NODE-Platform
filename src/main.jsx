@@ -491,6 +491,8 @@ function renderGuideBody(text){ // text is the guide body string
   if(code!==null){code.push(raw);continue;} // inside code: keep the line as it is
   const t=line.trim(); // line without spaces around it
   if(!t){flush();continue;} // blank line closes the current block
+  const img=t.match(/^!\[(.*?)\]\((\S+?)\)$/); // "![caption](/guides/pic.png)" is a screenshot
+  if(img){flush();out.push(<figure key={out.length} className="guide-shot"><img src={img[2]} alt={img[1]} loading="lazy"/>{img[1]&&<figcaption>{img[1]}</figcaption>}</figure>);continue;} // screenshot with caption
   if(t.startsWith("## ")){flush();stepNo=0;out.push(<h2 key={out.length}>{t.slice(3)}</h2>);continue;} // heading also restarts step numbers
   const step=t.match(/^\d+[.)]\s+(.*)$/); // "1. text" or "1) text"
   if(step){if(para.length||points.length)flush();stepNo=parseInt(t,10);steps.push(step[1]);continue;} // add a step and remember its number

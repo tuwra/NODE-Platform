@@ -10,7 +10,7 @@ html[dir="ltr"] .journey:before{left:41px;right:auto}html[dir="ltr"] .date-block
 /* How-tos (الكيفيات) */ /* styles for the guides pages */
 .guide-card{display:block;color:inherit} /* whole card is a link */
 .guide-time{display:flex;align-items:center;gap:6px;margin:14px 25px 0;color:var(--amber);font-size:11px} /* reading time line */
-.guide-body{max-width:820px;margin:0 auto;padding:0 clamp(20px,5vw,50px);color:#3f4652;line-height:2.1;font-size:16px} /* readable column */
+.guide-body{max-width:960px;margin:0 auto;padding:0 clamp(20px,5vw,50px);color:#3f4652;line-height:2.1;font-size:16px} /* readable column */
 .guide-body h2{font-size:26px;margin:44px 0 14px;font-family:"El Messiri",serif} /* section headings */
 .guide-body p{margin:0 0 16px} /* paragraphs */
 .guide-steps{list-style:none;counter-reset:step;padding:0;margin:0 0 20px;display:grid;gap:12px} /* numbered steps */
@@ -20,3 +20,6 @@ html[dir="ltr"] .journey:before{left:41px;right:auto}html[dir="ltr"] .date-block
 .guide-points li::marker{color:var(--amber)} /* amber bullets */
 .guide-code{background:var(--navy);color:var(--cream);border-radius:12px;padding:16px 18px;overflow-x:auto;font:14px/1.7 ui-monospace,Menlo,monospace;margin:0 0 20px;text-align:left} /* code box */
 .guide-back{max-width:820px;margin:40px auto 0;padding:0 clamp(20px,5vw,50px)} /* back link */
+.guide-shot{margin:8px 0 28px;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#1a1a1a} /* screenshot frame */
+.guide-shot img{display:block;width:100%;height:auto} /* screenshot fills the column */
+.guide-shot figcaption{background:var(--cream);color:var(--muted);font-size:13px;padding:10px 14px;border-top:1px solid var(--border)} /* caption under the screenshot */
