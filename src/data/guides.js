@@ -50,19 +50,19 @@ Step-by-step instructions go here.
 
 ## ٢. فعّل إنشاء الملفات
 المهارات تحتاج هذا الخيار شغّال، لأنها تشتغل داخل بيئة تشغيل الأكواد.
-1. من القائمة اختر Capabilities.
-2. شغّل خيار Create and edit files (في النسخ القديمة اسمه Code execution and file creation).
+3. من القائمة اختر Capabilities.
+4. شغّل خيار Create and edit files (في النسخ القديمة اسمه Code execution and file creation).
 ![Capabilities ثم شغّل Create and edit files](/guides/skills-2-capabilities.png)
 
 ## ٣. افتح المهارات
-1. من نفس القائمة اختر Plugins.
-2. اضغط تبويب Skills فوق، بتشوف كل مهاراتك وتقدر تشغّلها أو توقفها.
+5. من نفس القائمة اختر Plugins.
+6. اضغط تبويب Skills فوق، بتشوف كل مهاراتك وتقدر تشغّلها أو توقفها.
 ![Plugins ثم تبويب Skills](/guides/skills-3-plugins.png)
 
 ## ٤. أضف مهارتك الخاصة
-1. جهّز مجلد المهارة وفيه ملف SKILL.md، واضغطه كملف ZIP.
-2. في صفحة المهارات، اضغط زر إضافة مهارة واختر Upload a skill.
-3. ارفع ملف الـ ZIP، والمهارة بتطلع في قائمتك.
+7. جهّز مجلد المهارة وفيه ملف SKILL.md، واضغطه كملف ZIP.
+8. في صفحة المهارات، اضغط زر إضافة مهارة واختر Upload a skill.
+9. ارفع ملف الـ ZIP، والمهارة بتطلع في قائمتك.
 
 ## كيف أستخدمها؟
 ما تحتاج تناديها. اطلب طلبك عادي، وClaude يختار المهارة المناسبة لحاله. مثلًا: «سوّ لي عرض PowerPoint عن نتائج الربع الثالث».
