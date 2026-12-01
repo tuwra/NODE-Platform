@@ -79,8 +79,24 @@ Step-by-step instructions go here.
     minutes: 5, // reading time
     title_ar: "كيف تضيف مهارات من GitHub لـ Claude Code", // Arabic title
     title_en: "How to add Skills from GitHub to Claude Code", // English title
-    excerpt: "ثلاث طرق تجيب فيها مهارات جاهزة من GitHub إلى Claude Code في الطرفية: السوق، أو النسخ اليدوي، أو أداة سطر أوامر.", // summary
-    body: `## الطريقة الأولى: سوق الإضافات (الأسهل)
+    excerpt: "أسهل طريقة: تعطي Claude Code رابط الريبو وهو يثبّت المهارة لك. ومعها ثلاث طرق ثانية لو تبي تسويها بنفسك.", // summary
+    body: `## الطريقة الأسهل: خلّ Claude يثبّتها لك
+ما تحتاج تحفظ أوامر. تعطي Claude Code رابط الريبو، وهو يحمّل المهارة ويحطها في مكانها الصح.
+
+الطرفية (Terminal) برنامج في جهازك تكتب فيه أوامر بدل ما تضغط أزرار. وClaude Code هو Claude لكن يشتغل داخل الطرفية، ويقدر يشغّل الأوامر عنك.
+
+1. افتح الطرفية: في الماك اضغط Cmd + Space واكتب Terminal.
+2. اكتب claude واضغط Enter (لازم يكون Claude Code مثبّت عندك).
+3. الصق طلب زي هذا، وحط رابط الريبو حقك:
+\`\`\`
+ثبّت لي المهارة اللي في هذا الريبو كمهارة شخصية:
+https://github.com/OWNER/REPO
+\`\`\`
+4. Claude بيطلب إذنك قبل ما يشغّل أوامر مثل git clone (تحميل الريبو) وcp (نسخ الملفات). اقرأ الأمر ووافق.
+5. بيحط المهارة في مجلد ~/.claude/skills/ عشان تشتغل في كل مشاريعك.
+6. اكتب /skills وتأكد إنها طلعت. إذا ما طلعت، اطلع بـ /exit وافتح claude من جديد.
+
+## الطريقة الثانية: سوق الإضافات
 بعض المستودعات على GitHub مجهّزة كـ«سوق» (marketplace) فيه مجموعات مهارات. مثال: مستودع Anthropic الرسمي anthropics/skills.
 
 1. افتح Claude Code في الطرفية بكتابة claude.
@@ -94,7 +110,7 @@ Step-by-step instructions go here.
 \`\`\`
 4. أو اكتب /plugin بس، واختر من القائمة بنفسك.
 
-## الطريقة الثانية: نسخ المجلد يدويًا
+## الطريقة الثالثة: نسخ المجلد يدويًا
 تنفع لأي مهارة على GitHub حتى لو المستودع مو سوق.
 
 1. نزّل المستودع:
@@ -109,7 +125,7 @@ git clone https://github.com/OWNER/REPO.git
 cp -r REPO/skills/my-skill ~/.claude/skills/
 \`\`\`
 
-## الطريقة الثالثة: أداة skills
+## الطريقة الرابعة: أداة skills
 فيه أداة مجتمعية تنزّل المهارة وتحطها في مكانها بأمر واحد:
 \`\`\`
 npx skills add OWNER/REPO
@@ -127,10 +143,22 @@ npx skills add OWNER/REPO
     minutes: 4, // reading time
     title_ar: "كيف تضيف مهارات من GitHub لـ Codex", // Arabic title
     title_en: "How to add Skills from GitHub to Codex", // English title
-    excerpt: "Codex من OpenAI يقرأ نفس شكل المهارات. انسخ المجلد في المكان الصح، أو خلّ Codex يثبّتها لك.", // summary
+    excerpt: "أسهل طريقة: تعطي Codex رابط الريبو مع skill-installer وهو يثبّتها لك. أو انسخ المجلد بنفسك.", // summary
     body: `Codex (من OpenAI) يدعم المهارات في Codex CLI وإضافة محرر الأكواد وتطبيق Codex. والمهارة نفس الشكل: مجلد فيه SKILL.md.
 
-## الطريقة الأولى: نسخ المجلد
+## الطريقة الأسهل: خلّ Codex يثبّتها لك
+Codex فيه مهارة جاهزة اسمها skill-installer، تعطيها رابط الريبو وهي تحمّل المهارة وتحطها في مكانها.
+
+1. افتح Codex في الطرفية بكتابة codex، أو افتح تطبيق Codex.
+2. اكتب طلب زي هذا، وحط رابط الريبو حقك:
+\`\`\`
+$skill-installer ثبّت المهارة اللي في هذا الريبو:
+https://github.com/OWNER/REPO
+\`\`\`
+3. وافق على الأوامر اللي يطلب إذنك فيها.
+4. اكتب /skills وتأكد إنها طلعت.
+
+## الطريقة الثانية: نسخ المجلد
 1. نزّل المستودع من GitHub:
 \`\`\`
 git clone https://github.com/OWNER/REPO.git
@@ -144,12 +172,11 @@ mkdir -p ~/.agents/skills
 cp -r REPO/skills/my-skill ~/.agents/skills/
 \`\`\`
 
-## الطريقة الثانية: مثبّت المهارات
-Codex فيه مهارة جاهزة اسمها skill-installer تنزّل لك مهارات:
+## الطريقة الثالثة: من قائمة المهارات الجاهزة
+لو المهارة من القائمة الرسمية، اكتب اسمها بس بعد skill-installer:
 \`\`\`
 $skill-installer linear
 \`\`\`
-وتقدر تطلب منه ينزّل مهارة من مستودع ثاني على GitHub.
 
 ## كيف تستخدمها؟
 - اكتب /skills عشان تشوف المهارات وتختار.
