@@ -1,0 +1,160 @@
+// Built-in how-to guides (كيفيات) shown on the How-tos page. // short text guides that ship with the site
+// Each guide body uses a tiny format: "## " = heading, "1. " = step, "- " = point, ``` = code block. // explains the body format
+// Admins can add more guides from the dashboard (Content > How-tos); those show after these. // where new guides come from
+
+export const GUIDES = [ // list of all built-in guides
+  { // guide 1 starts
+    id: "what-are-skills", // unique id used in the page link
+    cat: "Claude", // category label shown on the card
+    minutes: 3, // estimated reading time in minutes
+    title_ar: "وش هي المهارات (Skills)؟", // Arabic title
+    title_en: "What are Skills?", // English title
+    excerpt: "قبل ما تضيف مهارة، افهم وش هي: مجلد فيه ملف تعليمات يعلّم الذكاء الاصطناعي يسوي شغلة معيّنة بطريقتك.", // short summary on the card
+    body: `المهارة (Skill) مجلد فيه ملف اسمه SKILL.md. هذا الملف يشرح للذكاء الاصطناعي متى يستخدم المهارة وكيف يسوي الشغلة خطوة بخطوة.
+
+## وش داخل المجلد؟
+- ملف SKILL.md (إلزامي): فيه اسم المهارة ووصفها والتعليمات.
+- مجلد scripts (اختياري): أكواد تشغّلها المهارة.
+- مجلد references (اختياري): ملفات ومراجع إضافية.
+
+## شكل ملف SKILL.md
+\`\`\`
+---
+name: my-skill
+description: Use this skill when the user asks to ...
+---
+
+# My skill
+Step-by-step instructions go here.
+\`\`\`
+
+## ليش الوصف مهم؟
+الذكاء الاصطناعي ما يقرأ كل المهارات كاملة. يشوف الاسم والوصف بس، وإذا حس إن طلبك يناسب الوصف، يفتح الملف ويطبّق التعليمات. فاكتب الوصف واضح: متى تُستخدم المهارة.
+
+## وين تشتغل؟
+نفس الفكرة تشتغل في Claude وفي Codex، لأن الاثنين يمشون على معيار المهارات المفتوح (Agent Skills).`, // full guide text
+  }, // guide 1 ends
+  { // guide 2 starts
+    id: "add-skills-claude", // unique id
+    cat: "Claude", // category
+    minutes: 4, // reading time
+    title_ar: "كيف تضيف مهارات لـ Claude", // Arabic title
+    title_en: "How to add Skills to Claude", // English title
+    excerpt: "فعّل المهارات الجاهزة أو ارفع مهارتك الخاصة في تطبيق Claude من الإعدادات، بدون أي برمجة.", // summary
+    body: `## قبل ما تبدأ
+المهارات تشتغل داخل بيئة تشغيل الأكواد في Claude، فلازم تكون مفعّلة.
+
+1. افتح Claude وروح إلى Settings ثم Capabilities.
+2. فعّل خيار Code execution and file creation (في الإعدادات الجديدة اسمه Create and edit files).
+
+## فعّل المهارات الجاهزة
+1. روح إلى Customize ثم Skills.
+2. بتشوف قائمة مهارات جاهزة من Anthropic، مثل إنشاء ملفات PowerPoint وExcel.
+3. شغّل المهارة اللي تبيها من الزر اللي جنبها.
+
+## ارفع مهارتك الخاصة
+1. جهّز مجلد المهارة وفيه ملف SKILL.md.
+2. اضغط المجلد كملف ZIP.
+3. في Customize ثم Skills اضغط زر + ثم Create skill.
+4. اختر Upload a skill وارفع ملف الـ ZIP.
+5. المهارة تطلع في قائمتك، وتقدر تشغّلها أو توقفها متى ما تبي.
+
+## كيف أستخدمها؟
+ما تحتاج تناديها. اطلب طلبك عادي، وClaude يختار المهارة المناسبة لحاله. مثلًا: «سوّ لي عرض PowerPoint عن نتائج الربع الثالث».
+
+## معلومة إضافية
+المهارات اللي فعّلتها في حسابك تشتغل بعد في Claude Code إذا سجلت دخول بنفس الحساب.
+
+## انتبه
+لا ترفع مهارة من مصدر ما تثق فيه. المهارة تقدر تشغّل أكواد، فاقرأ ملفاتها قبل.`, // full guide text
+  }, // guide 2 ends
+  { // guide 3 starts
+    id: "github-skills-claude-code", // unique id
+    cat: "Claude Code", // category
+    minutes: 5, // reading time
+    title_ar: "كيف تضيف مهارات من GitHub لـ Claude Code", // Arabic title
+    title_en: "How to add Skills from GitHub to Claude Code", // English title
+    excerpt: "ثلاث طرق تجيب فيها مهارات جاهزة من GitHub إلى Claude Code في الطرفية: السوق، أو النسخ اليدوي، أو أداة سطر أوامر.", // summary
+    body: `## الطريقة الأولى: سوق الإضافات (الأسهل)
+بعض المستودعات على GitHub مجهّزة كـ«سوق» (marketplace) فيه مجموعات مهارات. مثال: مستودع Anthropic الرسمي anthropics/skills.
+
+1. افتح Claude Code في الطرفية بكتابة claude.
+2. أضف السوق:
+\`\`\`
+/plugin marketplace add anthropics/skills
+\`\`\`
+3. ثبّت مجموعة المهارات اللي تبيها:
+\`\`\`
+/plugin install document-skills@anthropic-agent-skills
+\`\`\`
+4. أو اكتب /plugin بس، واختر من القائمة بنفسك.
+
+## الطريقة الثانية: نسخ المجلد يدويًا
+تنفع لأي مهارة على GitHub حتى لو المستودع مو سوق.
+
+1. نزّل المستودع:
+\`\`\`
+git clone https://github.com/OWNER/REPO.git
+\`\`\`
+2. انسخ مجلد المهارة (اللي فيه SKILL.md) إلى أحد المكانين:
+- ~/.claude/skills/ عشان تشتغل في كل مشاريعك.
+- .claude/skills/ داخل مشروع معيّن عشان تشتغل فيه بس.
+3. مثال:
+\`\`\`
+cp -r REPO/skills/my-skill ~/.claude/skills/
+\`\`\`
+
+## الطريقة الثالثة: أداة skills
+فيه أداة مجتمعية تنزّل المهارة وتحطها في مكانها بأمر واحد:
+\`\`\`
+npx skills add OWNER/REPO
+\`\`\`
+
+## تأكد إنها اشتغلت
+اكتب /skills داخل Claude Code، وبتشوف المهارات المثبتة.
+
+## انتبه
+ثبّت من مستودعات تثق فيها، واقرأ ملف SKILL.md وأي أكواد معه قبل التثبيت.`, // full guide text
+  }, // guide 3 ends
+  { // guide 4 starts
+    id: "github-skills-codex", // unique id
+    cat: "Codex", // category
+    minutes: 4, // reading time
+    title_ar: "كيف تضيف مهارات من GitHub لـ Codex", // Arabic title
+    title_en: "How to add Skills from GitHub to Codex", // English title
+    excerpt: "Codex من OpenAI يقرأ نفس شكل المهارات. انسخ المجلد في المكان الصح، أو خلّ Codex يثبّتها لك.", // summary
+    body: `Codex (من OpenAI) يدعم المهارات في Codex CLI وإضافة محرر الأكواد وتطبيق Codex. والمهارة نفس الشكل: مجلد فيه SKILL.md.
+
+## الطريقة الأولى: نسخ المجلد
+1. نزّل المستودع من GitHub:
+\`\`\`
+git clone https://github.com/OWNER/REPO.git
+\`\`\`
+2. انسخ مجلد المهارة إلى أحد المكانين:
+- ~/.agents/skills/ عشان تشتغل في كل مشاريعك.
+- .agents/skills/ داخل مشروعك عشان تشتغل فيه بس.
+3. مثال:
+\`\`\`
+mkdir -p ~/.agents/skills
+cp -r REPO/skills/my-skill ~/.agents/skills/
+\`\`\`
+
+## الطريقة الثانية: مثبّت المهارات
+Codex فيه مهارة جاهزة اسمها skill-installer تنزّل لك مهارات:
+\`\`\`
+$skill-installer linear
+\`\`\`
+وتقدر تطلب منه ينزّل مهارة من مستودع ثاني على GitHub.
+
+## كيف تستخدمها؟
+- اكتب /skills عشان تشوف المهارات وتختار.
+- أو اكتب $ وبعدها اسم المهارة، مثل $my-skill.
+- وCodex ممكن يختار المهارة لحاله إذا طلبك يناسب وصفها.
+
+## ما طلعت المهارة؟
+Codex يكتشف المهارات الجديدة تلقائيًا. إذا ما طلعت، سكّر Codex وافتحه من جديد.
+
+## نصيحة
+المهارة اللي كتبتها لـ Claude تقدر تستخدمها في Codex، بس انسخ نفس المجلد للمكان الصح.`, // full guide text
+  }, // guide 4 ends
+]; // end of guides list
