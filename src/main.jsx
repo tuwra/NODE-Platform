@@ -20,6 +20,7 @@ import {
   submitContactMessage, adminFetchContactMessages, adminMarkContactMessageRead, adminDeleteContactMessage,
 } from "./lib/api";
 import { exportAllDataToExcel } from "./lib/exportExcel";
+import { GUIDES } from "./data/guides"; // built-in how-to guides
 
 const BRAND = { navy:"#2D3B52", cream:"#F6F2EC", amber:"#C17F3A", border:"#E3DDD2" };
 
@@ -120,7 +121,7 @@ function Layout(){
   const nav=[
     ["/",ar?"الرئيسية":"Home"],["/about",ar?"عن نـــود":"About"],["/workshops",ar?"الورش":"Workshops"],
     ["/courses",ar?"الدورات":"Courses"],
-    ["/projects",ar?"المشاريع":"Projects"],["/events",ar?"الفعاليات":"Events"],["/knowledge",ar?"المعرفة":"Knowledge"],
+    ["/projects",ar?"المشاريع":"Projects"],["/events",ar?"الفعاليات":"Events"],["/knowledge",ar?"الكيفيات":"How-tos"],
     ["/community",ar?"المجتمع":"Community"],["/team",ar?"الفريق":"Team"],["/contact",ar?"تواصل معنا":"Contact"],
     ...sections.filter(s=>s.is_published).sort((a,b)=>a.sort_order-b.sort_order).map(s=>[`/s/${s.slug}`, ar?s.nav_label_ar:s.nav_label_en]),
   ];
@@ -153,6 +154,7 @@ function Layout(){
       <Route path="/projects/:id" element={<ProjectDetails ar={ar}/>}/>
       <Route path="/events" element={<Events ar={ar}/>}/>
       <Route path="/knowledge" element={<Knowledge ar={ar}/>}/>
+      <Route path="/knowledge/:id" element={<GuideDetails ar={ar}/>}/>
       <Route path="/community" element={<Community ar={ar}/>}/>
       <Route path="/team" element={<Team ar={ar}/>}/>
       <Route path="/achievements" element={<Achievements ar={ar}/>}/>
@@ -193,26 +195,26 @@ function Home({ar}){
     <NodeField/>
     <div className="hero-copy">
       <div className="hero-mark"><Logo/><span>نـــود <b>|</b> NODE</span></div>
-      <div className="pill"><Network size={15}/>{ar?"Physics × Technology × Application":"Physics × Technology × Application"}</div>
-      <h1>{heroTitle || (ar?<>نحوّل <em>الفكرة العلمية</em><br/>إلى تجربة ملموسة.</>:<>Turning <em>scientific ideas</em><br/>into tangible experiences.</>)}</h1>
-      <p>{heroText || (ar?"نـــود مبادرة علمية وتقنية تربط الفيزياء بالتقنية والتطبيقات العملية، وتقدم المعرفة بأسلوب مبسط وتفاعلي.":"NODE is a scientific and technology initiative connecting physics with technology and practical applications through simple, interactive learning.")}</p>
+      <div className="pill"><Network size={15}/>{ar?"Discover × Try × Share":"Discover × Try × Share"}</div>
+      <h1>{heroTitle || (ar?<>نواكب <em>التقنيات الحديثة</em><br/>ونبسّطها للناس.</>:<>We keep up with <em>new technology</em><br/>and make it simple.</>)}</h1>
+      <p>{heroText || (ar?"نـــود مبادرة تقنية تتابع أحدث التقنيات، مثل أدوات الذكاء الاصطناعي، وتشرحها للناس بأسلوب بسيط عن طريق الورش والكيفيات والمشاريع.":"NODE is a technology initiative that follows the newest tools, like AI tools, and explains them simply through workshops, how-tos and projects.")}</p>
       <div className="actions"><Link className="btn primary" to="/workshops">{ar?"استكشف الورش":"Explore Workshops"} <ArrowLeft size={18}/></Link><Link className="btn ghost" to="/community">{ar?"انضم إلى مجتمع نـــود":"Join NODE Community"} <ArrowLeft size={18}/></Link></div>
-      <div className="hero-stats"><span><b>03</b>{ar?"مسارات مترابطة":"Connected paths"}</span><span><b>02</b>{ar?"معامل تطبيقية":"Hands-on labs"}</span><span><b>∞</b>{ar?"أفكار قابلة للتجربة":"Ideas to explore"}</span></div>
+      <div className="hero-stats"><span><b>03</b>{ar?"خطوات: نرصد، نجرّب، نبسّط":"Steps: discover, try, share"}</span><span><b>{String(GUIDES.length).padStart(2,"0")}</b>{ar?"كيفيات جاهزة":"Ready how-tos"}</span><span><b>∞</b>{ar?"تقنيات جديدة كل يوم":"New tech every day"}</span></div>
     </div>
   </section>
 
-  <section className="section intro"><div className="intro-grid"><div><span className="eyebrow">{ar?"لماذا نـــود؟":"WHY NODE?"}</span><h2>{ar?"كل عُقدة تصنع اتصالًا جديدًا.":"Every node creates a new connection."}</h2></div><p>{ar?"اسم نـــود مستوحى من مفهوم العُقدة في الشبكات: نقطة اتصال والتقاء. نمثل هذا المعنى في التعليم، فنربط المفاهيم الفيزيائية بالتقنيات الحديثة ونحوّلها إلى مشاريع وتجارب يمكن رؤيتها وقياسها وتطويرها.":"NODE takes its name from the network node: a point of connection. We apply that idea to learning by connecting physics concepts with modern technology and turning them into measurable, tangible projects and experiments."}</p></div></section>
+  <section className="section intro"><div className="intro-grid"><div><span className="eyebrow">{ar?"لماذا نـــود؟":"WHY NODE?"}</span><h2>{ar?"كل عُقدة تصنع اتصالًا جديدًا.":"Every node creates a new connection."}</h2></div><p>{ar?"اسم نـــود مستوحى من مفهوم العُقدة في الشبكات: نقطة اتصال والتقاء. ونحن العُقدة اللي توصل التقنية الجديدة للناس: نتابعها، نجرّبها، ثم نشرحها بلغة يفهمها الجميع.":"NODE takes its name from the network node: a point of connection. We are the node that connects new technology to people: we follow it, try it, then explain it in plain language."}</p></div></section>
 
   <section className="section"><SectionTitle ar={ar} eyebrow={ar?"ما نقدمه":"WHAT WE DO"} title={ar?"من المعرفة إلى التطبيق.":"From knowledge to application."} text={ar?"مسارات عملية تساعد المتعلم على فهم الفكرة، بناء التجربة، ثم رؤية أثرها.":"Practical paths that help learners understand an idea, build an experiment, and see its impact."}/>
    <div className="feature-grid">
-    <Feature icon={<Beaker/>} n="01" title={ar?"ورش وتجارب":"Workshops & Experiments"} text={ar?"ورش علمية وتقنية تفاعلية تربط المفاهيم بالتطبيق.":"Interactive scientific and technical workshops that connect concepts to practice."}/>
+    <Feature icon={<Beaker/>} n="01" title={ar?"ورش تفاعلية":"Hands-on workshops"} text={ar?"ورش نجرّب فيها أحدث التقنيات والأدوات مع الحضور خطوة بخطوة.":"Workshops where we try the newest tools together, step by step."}/>
     <Feature icon={<Wrench/>} n="02" title={ar?"مشاريع ونماذج":"Projects & Prototypes"} text={ar?"نبني نماذج أولية ونوثق الرحلة من الفكرة إلى النتيجة.":"We build prototypes and document the journey from idea to result."}/>
-    <Feature icon={<BookOpen/>} n="03" title={ar?"معرفة مبسطة":"Accessible Knowledge"} text={ar?"محتوى علمي وتقني بلغة واضحة ومناسبة للمجتمع والطلاب.":"Clear scientific and technology content for students and the wider community."}/>
+    <Feature icon={<BookOpen/>} n="03" title={ar?"كيفيات":"How-tos"} text={ar?"شروحات نصية قصيرة: كيف تسوي شي معيّن بأداة جديدة، خطوة بخطوة.":"Short written guides: how to do one thing with a new tool, step by step."}/>
    </div>
   </section>
 
-  <section className="section dark-section"><div className="section-head light"><span className="eyebrow">{ar?"منهج نـــود":"THE NODE METHOD"}</span><h2>{ar?"Physics → Technology → Application":"Physics → Technology → Application"}</h2></div>
-    <div className="method"><MethodStep n="01" title="Physics" text={ar?"نفهم الظاهرة والمبدأ العلمي.":"Understand the phenomenon and scientific principle."}/><div className="method-line"/><MethodStep n="02" title="Technology" text={ar?"نختار الأداة ونبني الحل.":"Choose the tools and build the solution."}/><div className="method-line"/><MethodStep n="03" title="Application" text={ar?"نحوّل الحل إلى تجربة ذات أثر.":"Turn the solution into an impactful experience."}/></div>
+  <section className="section dark-section"><div className="section-head light"><span className="eyebrow">{ar?"منهج نـــود":"THE NODE METHOD"}</span><h2>{ar?"نرصد ← نجرّب ← نبسّط":"Discover → Try → Share"}</h2></div>
+    <div className="method"><MethodStep n="01" title={ar?"نرصد":"Discover"} text={ar?"نتابع أحدث التقنيات والأدوات، مثل أدوات الذكاء الاصطناعي.":"We follow the newest technologies and tools, like AI tools."}/><div className="method-line"/><MethodStep n="02" title={ar?"نجرّب":"Try"} text={ar?"نتعلّمها ونجرّبها بأنفسنا ونبني عليها مشاريع.":"We learn and test them ourselves and build projects with them."}/><div className="method-line"/><MethodStep n="03" title={ar?"نبسّط":"Share"} text={ar?"نشرحها للناس بورش وكيفيات بسيطة.":"We explain them to people through workshops and simple how-tos."}/></div>
   </section>
 
   <section className="section"><SectionTitle ar={ar} eyebrow={ar?"الورش القادمة":"UPCOMING WORKSHOPS"} title={ar?"تعلم بالتجربة.":"Learn by doing."}/><WorkshopGrid ar={ar} items={workshops.slice(0,3)} booked={booked}/><div className="center"><Link className="text-link" to="/workshops">{ar?"عرض جميع الورش":"View all workshops"} <ArrowLeft size={16}/></Link></div></section>
@@ -230,10 +232,10 @@ function LabCard({lab,ar}){const Icon = lab.id==="tech"?Cpu:Atom; return <Link t
 function About({ar}){
  const { settings } = useData(); const about = settings.about||{};
  const aboutIntro = about[ar?"intro_ar":"intro_en"];
- return <PageShell ar={ar} eyebrow={ar?"عن نـــود":"ABOUT NODE"} title={ar?"نربط العلم بما يمكن صنعه.":"Connecting science to what can be built."} intro={aboutIntro || (ar?"نـــود مبادرة علمية وتقنية تهدف إلى نشر الوعي بالتقنيات الحديثة وتبسيطها للمجتمع، من خلال ربطها بأساسها العلمي في الفيزياء.":"NODE is a scientific and technology initiative that makes modern technology easier to understand by connecting it to its scientific foundation in physics.")}>
- <div className="story-grid"><div className="story-visual"><Logo/><div className="orbit o1"/><div className="orbit o2"/><span>NODE</span></div><div className="prose"><h3>{ar?"قصة الاسم":"The name"}</h3><p>{ar?"العُقدة في الشبكات هي نقطة اتصال والتقاء. اخترناها لتكون استعارة لطريقتنا: كل مشروع نـــود يمثل عقدة تربط نظرية فيزيائية بتقنية وتطبيق عملي، فتتشكل شبكة معرفية متكاملة.":"A node is a point of connection in a network. We chose it as a metaphor for our approach: each NODE project connects a physics principle to a technology and a practical application, forming a connected knowledge network."}</p></div></div>
- <div className="vision-grid"><InfoBlock title={ar?"الرؤية":"Vision"} text={about[ar?"vision_ar":"vision_en"] || (ar?"أن نكون مبادرة تسهم في نشر الوعي بالتقنيات الحديثة وتبسيطها للمجتمع، من خلال ربطها بأساسها العلمي (الفيزياء)، بما يخدم تطوير المجتمع وتحفيز اهتمامه بالعلم والتقنية.":"To contribute to technology awareness by simplifying modern technologies through their scientific foundation in physics, supporting society and encouraging interest in science and technology.")}/><InfoBlock title={ar?"الرسالة":"Mission"} text={about[ar?"mission_ar":"mission_en"] || (ar?"نشر تقنيات وتطبيقات عملية حديثة مبنية على مفاهيم فيزيائية وتقنية، وتقديمها للمجتمع بأسلوب مبسط وتفاعلي، إسهامًا في نشر الأثر التقني الإيجابي وتنمية الوعي العلمي والتقني.":"To share modern practical technologies and applications based on physics and technology concepts through simple, interactive experiences that grow positive technology impact and awareness.")}/></div>
- <section className="section compact"><SectionTitle ar={ar} eyebrow={ar?"أهدافنا":"OUR GOALS"} title={ar?"أثر يبدأ من سؤال.":"Impact starts with a question."}/><div className="goal-grid">{["نشر الوعي بالتقنيات الحديثة وتبسيطها لمختلف فئات المجتمع.","تقديم ورش وتجارب تقنية وعلمية تفاعلية.","تبسيط المفاهيم الفيزيائية للطلاب من خلال التقنية والمشاريع الواقعية.","تحفيز اهتمام الطلاب بمجالات العلوم والتقنية والهندسة والرياضيات (STEM).","بناء مجتمع مهتم بالعلم والتقنية وتبادل المعرفة."].map((g,i)=><div className="goal" key={g}><b>0{i+1}</b><p>{ar?g:["Increase awareness of modern technologies and simplify them for the community.","Offer interactive scientific and technology workshops and experiments.","Simplify physics concepts through technology and real projects.","Encourage interest in STEM fields.","Build a community interested in science, technology and knowledge sharing."][i]}</p></div>)}</div></section>
+ return <PageShell ar={ar} eyebrow={ar?"عن نـــود":"ABOUT NODE"} title={ar?"نوصل التقنية الجديدة للناس.":"Bringing new technology to people."} intro={aboutIntro || (ar?"نـــود مبادرة تقنية تواكب التقنيات الحديثة، مثل أدوات الذكاء الاصطناعي، وتشرحها وتبسّطها للمجتمع.":"NODE is a technology initiative that keeps up with modern technology, like AI tools, and explains it simply to the community.")}>
+ <div className="story-grid"><div className="story-visual"><Logo/><div className="orbit o1"/><div className="orbit o2"/><span>NODE</span></div><div className="prose"><h3>{ar?"قصة الاسم":"The name"}</h3><p>{ar?"العُقدة في الشبكات هي نقطة اتصال والتقاء. اخترناها لأننا نبي نكون نقطة الوصل بين التقنية الجديدة والناس: كل ما طلعت أداة أو تقنية، نجرّبها ونشرحها ببساطة.":"A node is a point of connection in a network. We chose it because we want to connect new technology with people: whenever a new tool appears, we try it and explain it simply."}</p></div></div>
+ <div className="vision-grid"><InfoBlock title={ar?"الرؤية":"Vision"} text={about[ar?"vision_ar":"vision_en"] || (ar?"أن نكون مبادرة تنشر الوعي بالتقنيات الحديثة وتبسّطها للمجتمع، عشان ما يفوت أحد شي من المستقبل.":"To spread awareness of modern technology and make it simple for everyone, so no one is left behind.")}/><InfoBlock title={ar?"الرسالة":"Mission"} text={about[ar?"mission_ar":"mission_en"] || (ar?"نتابع أحدث التقنيات والأدوات، ونجرّبها بأنفسنا، ثم نقدّمها للمجتمع بورش وكيفيات بسيطة وتفاعلية.":"We follow the newest technologies and tools, try them ourselves, then share them with the community through simple, interactive workshops and how-tos.")}/></div>
+ <section className="section compact"><SectionTitle ar={ar} eyebrow={ar?"أهدافنا":"OUR GOALS"} title={ar?"أثر يبدأ من سؤال.":"Impact starts with a question."}/><div className="goal-grid">{["نشر الوعي بالتقنيات الحديثة وتبسيطها لمختلف فئات المجتمع.","مواكبة أحدث التقنيات والأدوات، مثل أدوات الذكاء الاصطناعي.","تقديم ورش وكيفيات تقنية تفاعلية وبسيطة.","تحفيز اهتمام الطلاب بمجالات العلوم والتقنية والهندسة والرياضيات (STEM).","بناء مجتمع مهتم بالعلم والتقنية وتبادل المعرفة."].map((g,i)=><div className="goal" key={g}><b>0{i+1}</b><p>{ar?g:["Increase awareness of modern technologies and simplify them for the community.","Keep up with the newest technologies and tools, like AI tools.","Offer simple, interactive tech workshops and how-tos.","Encourage interest in STEM fields.","Build a community interested in science, technology and knowledge sharing."][i]}</p></div>)}</div></section>
  </PageShell>}
 
 function InfoBlock({title,text}){return <div className="info-block"><span className="eyebrow">{title}</span><p>{text}</p></div>}
@@ -242,8 +244,8 @@ function Workshops({ar}){
  const { workshops, booked, loading } = useData();
  const [q,setQ]=useState("");const [cat,setCat]=useState("all");
  const filtered=workshops.filter(w=>(cat==="all"||w.cat===cat)&&(`${w.title_ar} ${w.title_en} ${w.desc_ar}`.toLowerCase().includes(q.toLowerCase())));
- return <PageShell ar={ar} eyebrow={ar?"التعلم بالتجربة":"LEARN BY DOING"} title={ar?"ورش نـــود":"NODE Workshops"} intro={ar?"تجارب علمية وتقنية مصممة لتربط الفكرة بالتطبيق.":"Scientific and technology experiences designed to connect ideas with practice."}>
- <div className="filters"><div className="search"><Search size={18}/><input value={q} onChange={e=>setQ(e.target.value)} placeholder={ar?"ابحث عن ورشة...":"Search workshops..."}/></div><select value={cat} onChange={e=>setCat(e.target.value)}><option value="all">{ar?"كل التصنيفات":"All categories"}</option>{["فيزياء","تقنية","برمجة","ذكاء اصطناعي","إلكترونيات","STEM"].map(x=><option key={x} value={x}>{ar?x:x}</option>)}</select></div>
+ return <PageShell ar={ar} eyebrow={ar?"التعلم بالتجربة":"LEARN BY DOING"} title={ar?"ورش نـــود":"NODE Workshops"} intro={ar?"ورش نجرّب فيها أحدث التقنيات والأدوات خطوة بخطوة.":"Scientific and technology experiences designed to connect ideas with practice."}>
+ <div className="filters"><div className="search"><Search size={18}/><input value={q} onChange={e=>setQ(e.target.value)} placeholder={ar?"ابحث عن ورشة...":"Search workshops..."}/></div><select value={cat} onChange={e=>setCat(e.target.value)}><option value="all">{ar?"كل التصنيفات":"All categories"}</option>{["ذكاء اصطناعي","تقنية","برمجة","إلكترونيات","STEM"].map(x=><option key={x} value={x}>{ar?x:x}</option>)}</select></div>
  {loading?<Loading ar={ar}/>:<><WorkshopGrid ar={ar} items={filtered} booked={booked}/>{!filtered.length&&<Empty ar={ar} text={ar?"لا توجد ورش مطابقة":"No matching workshops"}/>}</>}
  </PageShell>}
 
@@ -422,12 +424,84 @@ function CertificatePage({ar}){
 
 function Projects({ar}){const {projects,loading}=useData(); if(loading) return <PageShell ar={ar} eyebrow="" title="" intro=""><Loading ar={ar}/></PageShell>; return <PageShell ar={ar} eyebrow={ar?"من الفكرة إلى النموذج":"FROM IDEA TO PROTOTYPE"} title={ar?"مشاريع نـــود":"NODE Projects"} intro={ar?"مشاريع تحول المفاهيم إلى نماذج وتجارب قابلة للرؤية والاختبار.":"Projects that turn concepts into visible, testable experiments and prototypes."}><div className="project-grid">{projects.map(p=><Link className="project-card" to={`/projects/${p.id}`} key={p.id}><div className="project-art"><span>NODE / {p.id}</span><Logo/></div><div><span className="eyebrow">{p.concept}</span><h3>{ar?p.title_ar:p.title_en}</h3><p>{p.result}</p><div className="tag">{p.tech}</div></div></Link>)}</div></PageShell>}
 
-function ProjectDetails({ar}){const {id}=useParams();const {projects}=useData();const p=projects.find(x=>x.id===id);if(!p)return <NotFound ar={ar}/>;return <PageShell ar={ar} eyebrow={ar?"مشروع نـــود":"NODE PROJECT"} title={ar?p.title_ar:p.title_en} intro={p.result}><div className="journey"><Journey n="01" title="Physics" text={p.concept}/><Journey n="02" title="Idea" text={ar?"نحدد سؤالًا أو مشكلة يمكن تحويلها إلى تجربة.":"Define a question or problem that can become an experiment."}/><Journey n="03" title="Technology" text={p.tech}/><Journey n="04" title="Prototype" text={ar?"نبني ونختبر نموذجًا أوليًا.":"Build and test a prototype."}/><Journey n="05" title="Impact" text={p.result}/></div></PageShell>}
+function ProjectDetails({ar}){const {id}=useParams();const {projects}=useData();const p=projects.find(x=>x.id===id);if(!p)return <NotFound ar={ar}/>;return <PageShell ar={ar} eyebrow={ar?"مشروع نـــود":"NODE PROJECT"} title={ar?p.title_ar:p.title_en} intro={p.result}><div className="journey"><Journey n="01" title={ar?"الفكرة":"Concept"} text={p.concept}/><Journey n="02" title={ar?"المشكلة":"Problem"} text={ar?"نحدد مشكلة حقيقية تقدر تقنية حديثة تحلّها.":"Define a real problem that new technology can solve."}/><Journey n="03" title="Technology" text={p.tech}/><Journey n="04" title="Prototype" text={ar?"نبني ونختبر نموذجًا أوليًا.":"Build and test a prototype."}/><Journey n="05" title="Impact" text={p.result}/></div></PageShell>}
 function Journey({n,title,text}){return <div className="journey-item"><b>{n}</b><div><h3>{title}</h3><p>{text}</p></div></div>}
 
 function Events({ar}){const {events,loading}=useData(); if(loading) return <PageShell ar={ar} eyebrow="" title="" intro=""><Loading ar={ar}/></PageShell>; return <PageShell ar={ar} eyebrow={ar?"اللقاءات والفعاليات":"EVENTS"} title={ar?"فعاليات نـــود":"NODE Events"} intro={ar?"لقاءات وتجارب تجمع المهتمين بالعلم والتقنية.":"Meetups and experiences that bring science and technology enthusiasts together."}><div className="event-list">{events.map(e=><article className="event-row" key={e.id}><div className="date-block"><b>{new Date(e.event_date).getDate()}</b><span>{new Date(e.event_date).toLocaleString(ar?"ar-SA":"en-US",{month:"short"})}</span></div><div><span className="eyebrow">{e.place}</span><h3>{ar?e.title_ar:e.title_en}</h3><p>{e.description}</p></div><ArrowLeft className="row-arrow"/></article>)}</div></PageShell>}
 
-function Knowledge({ar}){const {articles,loading}=useData(); const [q,setQ]=useState(""); const list=articles.filter(a=>(a.title_ar+" "+a.title_en+" "+a.excerpt).toLowerCase().includes(q.toLowerCase()));if(loading) return <PageShell ar={ar} eyebrow="" title="" intro=""><Loading ar={ar}/></PageShell>; return <PageShell ar={ar} eyebrow={ar?"المعرفة":"KNOWLEDGE HUB"} title={ar?"افهم. جرّب. شارك.":"Understand. Experiment. Share."} intro={ar?"محتوى علمي وتقني مبسط يساعدك على الانتقال من الفضول إلى التجربة.":"Accessible science and technology content that moves you from curiosity to experimentation."}><div className="filters"><div className="search"><Search size={18}/><input value={q} onChange={e=>setQ(e.target.value)} placeholder={ar?"ابحث في المعرفة...":"Search knowledge..."}/></div></div><div className="article-grid">{list.map(a=><article className="article-card" key={a.id}><div className="article-art"><BookOpen/></div><span className="eyebrow">{a.cat}</span><h3>{ar?a.title_ar:a.title_en}</h3><p>{a.excerpt}</p></article>)}</div></PageShell>}
+// Turn a database article into the same shape as a built-in guide. // so both kinds look the same on the page
+function articleToGuide(a){ // takes one row from the articles table
+ const text=(a.excerpt||"").trim(); // the full text the admin wrote
+ const firstBreak=text.indexOf("\n"); // where the first line ends
+ const summary=firstBreak===-1?text:text.slice(0,firstBreak); // first line is the card summary
+ return {id:a.id,cat:a.cat,title_ar:a.title_ar,title_en:a.title_en,excerpt:summary,body:text,minutes:null}; // same fields as GUIDES
+} // end articleToGuide
+
+// All how-tos: built-in guides first, then the ones added from the dashboard. // one combined list
+function useGuides(){ // hook that returns the list and loading state
+ const {articles,loading}=useData(); // articles come from Supabase
+ const builtInIds=new Set(GUIDES.map(g=>g.id)); // ids already used by built-in guides
+ const extra=articles.filter(a=>!builtInIds.has(a.id)).map(articleToGuide); // skip clashes, convert the rest
+ return {guides:[...GUIDES,...extra],loading}; // built-in first so the page is never empty
+} // end useGuides
+
+function Knowledge({ar}){ // the How-tos list page (kept at /knowledge)
+ const {guides}=useGuides(); // every guide
+ const [q,setQ]=useState(""); // search text
+ const [cat,setCat]=useState("all"); // chosen category
+ const cats=[...new Set(guides.map(g=>g.cat).filter(Boolean))]; // unique categories for the filter
+ const list=guides.filter(g=>(cat==="all"||g.cat===cat)&&(g.title_ar+" "+g.title_en+" "+g.excerpt).toLowerCase().includes(q.toLowerCase())); // apply search and filter
+ return <PageShell ar={ar} eyebrow={ar?"الكيفيات":"HOW-TOS"} title={ar?"كيف تسويها؟":"How do you do it?"} intro={ar?"شروحات نصية قصيرة، أقل من ورشة: كل كيفية تشرح لك شغلة وحدة بأداة جديدة، خطوة بخطوة.":"Short written guides, smaller than a workshop: each one shows you how to do one thing with a new tool, step by step."}> {/* page header */}
+  <div className="filters"><div className="search"><Search size={18}/><input value={q} onChange={e=>setQ(e.target.value)} placeholder={ar?"ابحث في الكيفيات...":"Search how-tos..."}/></div><select value={cat} onChange={e=>setCat(e.target.value)}><option value="all">{ar?"كل التصنيفات":"All categories"}</option>{cats.map(c=><option key={c} value={c}>{c}</option>)}</select></div> {/* search box and category filter */}
+  {list.length===0 ? <div className="empty"><BookOpen/><p>{ar?"ما فيه كيفيات تطابق بحثك.":"No how-tos match your search."}</p></div> // nothing found
+  : <div className="article-grid">{list.map(g=><Link className="article-card guide-card" to={`/knowledge/${g.id}`} key={g.id}><div className="article-art"><ListChecks/></div><span className="eyebrow">{g.cat}</span><h3>{ar?g.title_ar:(g.title_en||g.title_ar)}</h3><p>{g.excerpt}</p>{g.minutes&&<span className="guide-time"><Clock3 size={14}/>{g.minutes} {ar?"دقائق قراءة":"min read"}</span>}</Link>)}</div>} {/* one card per guide */}
+ </PageShell>
+} // end Knowledge
+
+function GuideDetails({ar}){ // one how-to page at /knowledge/:id
+ const {id}=useParams(); // id from the link
+ const {guides,loading}=useGuides(); // every guide
+ const g=guides.find(x=>String(x.id)===id); // the guide we want
+ if(!g&&loading) return <PageShell ar={ar} eyebrow="" title="" intro=""><Loading ar={ar}/></PageShell>; // still fetching database guides
+ if(!g) return <NotFound ar={ar}/>; // no such guide
+ return <PageShell ar={ar} eyebrow={(ar?"كيفية · ":"HOW-TO · ")+(g.cat||"")} title={ar?g.title_ar:(g.title_en||g.title_ar)} intro={g.excerpt}> {/* guide header */}
+  <article className="guide-body">{renderGuideBody(g.body===g.excerpt?"":g.body)}</article> {/* the steps */}
+  <div className="guide-back"><Link className="text-link" to="/knowledge"><ArrowRight size={16}/>{ar?"كل الكيفيات":"All how-tos"}</Link></div> {/* back link */}
+ </PageShell>
+} // end GuideDetails
+
+// Render the simple guide format as safe React elements (no raw HTML). // "## " heading, "1. " step, "- " point, ``` code
+function renderGuideBody(text){ // text is the guide body string
+ const out=[]; // finished elements
+ const lines=(text||"").split("\n"); // work line by line
+ let para=[], steps=[], points=[], code=null; // blocks being collected
+ let stepNo=0; // last step number, so numbering continues after a code box
+ const flush=()=>{ // close any open paragraph or list
+  if(para.length){out.push(<p key={out.length}>{para.join(" ")}</p>);para=[];} // paragraph
+  if(steps.length){const first=stepNo-steps.length+1;out.push(<ol key={out.length} className="guide-steps" start={first} style={{counterReset:`step ${first-1}`}}>{steps.map((t,i)=><li key={i}>{t}</li>)}</ol>);steps=[];} // numbered steps, continuing the count
+  if(points.length){out.push(<ul key={out.length} className="guide-points">{points.map((t,i)=><li key={i}>{t}</li>)}</ul>);points=[];} // bullet points
+ }; // end flush
+ for(const raw of lines){ // go through every line
+  const line=raw.trimEnd(); // drop trailing spaces
+  if(line.trim().startsWith("```")){ // a code fence
+   if(code===null){flush();code=[];} // opening fence starts a code block
+   else{out.push(<pre key={out.length} className="guide-code" dir="ltr"><code>{code.join("\n")}</code></pre>);code=null;} // closing fence ends it
+   continue; // fence line itself is not shown
+  } // end code fence
+  if(code!==null){code.push(raw);continue;} // inside code: keep the line as it is
+  const t=line.trim(); // line without spaces around it
+  if(!t){flush();continue;} // blank line closes the current block
+  if(t.startsWith("## ")){flush();stepNo=0;out.push(<h2 key={out.length}>{t.slice(3)}</h2>);continue;} // heading also restarts step numbers
+  const step=t.match(/^\d+[.)]\s+(.*)$/); // "1. text" or "1) text"
+  if(step){if(para.length||points.length)flush();stepNo=parseInt(t,10);steps.push(step[1]);continue;} // add a step and remember its number
+  if(t.startsWith("- ")){if(para.length||steps.length)flush();points.push(t.slice(2));continue;} // add a point
+  if(steps.length||points.length)flush(); // plain text after a list starts a new paragraph
+  para.push(t); // add to paragraph
+ } // end loop
+ if(code!==null) out.push(<pre key={out.length} className="guide-code" dir="ltr"><code>{code.join("\n")}</code></pre>); // unclosed code block
+ flush(); // close the last block
+ return out; // the rendered guide
+} // end renderGuideBody
 
 function Community({ar}){
  const { session, myMembership, refresh } = useAuth();
@@ -449,7 +523,7 @@ function JoinForm({ar,onDone,done,session,membership}){
    setBusy(false);
  }
  if(membership)return <div className="success large"><CheckCircle2/><h3>{ar?"أهلًا بك في مجتمع نـــود!":"Welcome to NODE Community!"}</h3><p>{ar?"أنت عضو مسجّل بالفعل.":"You're already a registered member."}</p></div>;
- return <form className="form-card" onSubmit={submit}><h3>{ar?"طلب الانضمام":"Join request"}</h3><label>{ar?"العمر / الفئة":"Age / group"}<input value={f.age} onChange={e=>setF({...f,age:e.target.value})}/></label><label>{ar?"مجال الاهتمام *":"STEM interest *"}<select value={f.interest} onChange={e=>setF({...f,interest:e.target.value})}><option value="">{ar?"اختر":"Select"}</option>{["فيزياء","برمجة","ذكاء اصطناعي","إلكترونيات","STEM","أخرى"].map(x=><option key={x}>{x}</option>)}</select></label>{err&&<div className="form-error">{err}</div>}<button className="btn primary full" disabled={busy}>{busy?(ar?"جارٍ الإرسال...":"Submitting..."):(ar?"انضم إلى نـــود":"Join NODE")} <ArrowLeft size={18}/></button><small>{ar?"بالإرسال أنت توافق على شروط المجتمع.":"By submitting, you agree to the community terms."}</small></form>}
+ return <form className="form-card" onSubmit={submit}><h3>{ar?"طلب الانضمام":"Join request"}</h3><label>{ar?"العمر / الفئة":"Age / group"}<input value={f.age} onChange={e=>setF({...f,age:e.target.value})}/></label><label>{ar?"مجال الاهتمام *":"STEM interest *"}<select value={f.interest} onChange={e=>setF({...f,interest:e.target.value})}><option value="">{ar?"اختر":"Select"}</option>{["ذكاء اصطناعي","برمجة","إلكترونيات","STEM","أخرى"].map(x=><option key={x}>{x}</option>)}</select></label>{err&&<div className="form-error">{err}</div>}<button className="btn primary full" disabled={busy}>{busy?(ar?"جارٍ الإرسال...":"Submitting..."):(ar?"انضم إلى نـــود":"Join NODE")} <ArrowLeft size={18}/></button><small>{ar?"بالإرسال أنت توافق على شروط المجتمع.":"By submitting, you agree to the community terms."}</small></form>}
 
 function Team({ar}){const {team,loading}=useData(); if(loading) return <PageShell ar={ar} eyebrow="" title="" intro=""><Loading ar={ar}/></PageShell>; return <PageShell ar={ar} eyebrow={ar?"من يقف خلف نـــود":"THE TEAM"} title={ar?"فريق يصنع مساحة للتجربة.":"A team building a space for experimentation."} intro={ar?"أدوار مختلفة تعمل حول هدف واحد: ربط العلم بالتقنية والتطبيق.":"Different roles working around one goal: connecting science with technology and application."}><div className="team-grid">{team.map(t=><article className="team-card" key={t.id}><div className="avatar"><UserRound/></div><span className="eyebrow">{ar?t.role_ar:t.role_en}</span><h3>{t.name}</h3><p>{t.bio}</p></article>)}</div></PageShell>}
 
@@ -459,7 +533,7 @@ function Labs({ar}){
  const {labs,labExperiments,loading}=useData();
  if(loading) return <PageShell ar={ar} eyebrow="" title="" intro=""><Loading ar={ar}/></PageShell>;
  const published = (labExperiments||[]).filter(e=>e.is_published!==false);
- return <PageShell ar={ar} eyebrow={ar?"المعامل":"LABS"} title={ar?"تجربتان، شبكة واحدة.":"Two labs, one network."} intro={ar?"في كل معمل نأخذ سؤالًا علميًا ونبني حوله تجربة قابلة للتعلم والتطوير.":"In each lab, we take a scientific question and build a learnable, improvable experiment around it."}><div className="lab-detail-grid">{labs.map(l=>{const Icon=l.id==="tech"?Cpu:Atom;return <div className="lab-detail" key={l.id}><div className="lab-icon"><Icon/></div><span className="eyebrow">LAB / {l.id.toUpperCase()}</span><h2>{ar?l.title_ar:l.title_en}</h2><p>{ar?l.text_ar:l.text_en}</p><div className="lab-list">{(l.id==="tech"?["Arduino & microcontrollers","Sensors & IoT","Programming & automation","AI & data experiments"]:["Motion & measurement","Forces & gravity","Waves & optics","Experimental modeling"]).map(x=><span key={x}><CheckCircle2/> {x}</span>)}</div>
+ return <PageShell ar={ar} eyebrow={ar?"المعامل":"LABS"} title={ar?"تجربتان، شبكة واحدة.":"Two labs, one network."} intro={ar?"في كل معمل نجرّب تقنية حديثة ونبني حولها تجربة عملية.":"In each lab, we take a scientific question and build a learnable, improvable experiment around it."}><div className="lab-detail-grid">{labs.map(l=>{const Icon=l.id==="tech"?Cpu:Atom;return <div className="lab-detail" key={l.id}><div className="lab-icon"><Icon/></div><span className="eyebrow">LAB / {l.id.toUpperCase()}</span><h2>{ar?l.title_ar:l.title_en}</h2><p>{ar?l.text_ar:l.text_en}</p><div className="lab-list">{(l.id==="tech"?["Arduino & microcontrollers","Sensors & IoT","Programming & automation","AI & data experiments"]:["Motion & measurement","Forces & gravity","Waves & optics","Experimental modeling"]).map(x=><span key={x}><CheckCircle2/> {x}</span>)}</div>
   {l.id==="tech" && <div className="experiment-grid">{published.length ? published.map(e=><Link key={e.id} to={`/labs/experiment/${e.id}`} className="experiment-card"><span className="tag">{e.board||(ar?"دائرة":"Circuit")}</span><h4>{ar?e.title_ar:e.title_en}</h4><p>{ar?e.desc_ar:e.desc_en}</p><span className="text-link">{ar?"جرّب المحاكاة":"Try the simulation"} {ar?<ArrowLeft size={14}/>:<ArrowRight size={14}/>}</span></Link>) : <p style={{color:"var(--muted)",fontSize:12}}>{ar?"لا توجد تجارب تفاعلية بعد — تُضاف من لوحة تحكم الأدمن.":"No interactive experiments yet — added from the admin dashboard."}</p>}</div>}
  </div>})}</div></PageShell>}
 
@@ -642,7 +716,7 @@ function AdminOverview({ar}){
      <button className="btn primary" onClick={doExport} disabled={busy}><Download size={16}/>{busy?(ar?"جارٍ التصدير...":"Exporting..."):(ar?"تصدير Excel":"Export Excel")}</button>
    </AdminPanel>
    <AdminPanel title={ar?"عن هذه اللوحة":"About this dashboard"} icon={<ShieldCheck/>}><p>{ar?"كل بيانات هذه اللوحة (المستخدمون، التسجيلات، المحتوى) محفوظة فعليًا بقاعدة بيانات، ومحمية بصلاحيات على مستوى السيرفر — مو بالمتصفح.":"Everything here (users, registrations, content) lives in a real database and is protected by server-side permissions, not the browser."}</p></AdminPanel>
-  <AdminPanel title={ar?"المعامل":"Labs"} icon={<FlaskConical/>}><p>{ar?"المعمل التقني والمعمل الفيزيائي جاهزان للتوسع بإضافة تجارب جديدة من تبويب المحتوى.":"The technology and physics labs are ready to grow — edit them from the Content tab."}</p></AdminPanel></div></>
+  <AdminPanel title={ar?"المعامل":"Labs"} icon={<FlaskConical/>}><p>{ar?"المعامل جاهزة للتوسع بإضافة تجارب جديدة من تبويب المحتوى.":"The labs are ready to grow — edit them from the Content tab."}</p></AdminPanel></div></>
 }
 
 function AdminUsers({ar}){
@@ -887,7 +961,7 @@ const CONTENT_FIELD_CONFIGS = {
   projects: { hasTextId:true, fields:[
     {name:"title_ar",label:{ar:"العنوان (عربي)",en:"Title (AR)"}},
     {name:"title_en",label:{ar:"العنوان (EN)",en:"Title (EN)"}},
-    {name:"concept",label:{ar:"الفكرة العلمية",en:"Concept"}},
+    {name:"concept",label:{ar:"الفكرة",en:"Concept"}},
     {name:"tech",label:{ar:"التقنية",en:"Tech"}},
     {name:"result",label:{ar:"النتيجة",en:"Result"},type:"textarea"},
     {name:"is_published",label:{ar:"منشور",en:"Published"},type:"checkbox"},
@@ -904,7 +978,7 @@ const CONTENT_FIELD_CONFIGS = {
     {name:"title_ar",label:{ar:"العنوان (عربي)",en:"Title (AR)"}},
     {name:"title_en",label:{ar:"العنوان (EN)",en:"Title (EN)"}},
     {name:"cat",label:{ar:"التصنيف",en:"Category"}},
-    {name:"excerpt",label:{ar:"الملخص",en:"Excerpt"},type:"textarea"},
+    {name:"excerpt",label:{ar:"نص الكيفية (السطر الأول ملخص، وبعده: ## عنوان، 1. خطوة، - نقطة)",en:"How-to text (first line = summary, then: ## heading, 1. step, - point)"},type:"textarea"},
     {name:"is_published",label:{ar:"منشور",en:"Published"},type:"checkbox"},
   ]},
   labs: { hasTextId:true, fields:[
@@ -956,7 +1030,7 @@ function AdminContent({ar}){
  return <div style={{maxWidth:1250,margin:"0 auto",padding:"0 25px"}}>
   <div className="filters" style={{margin:"0 0 20px",padding:0}}>
    <select value={key} onChange={e=>setKey(e.target.value)}>
-     {Object.keys(CONTENT_FIELD_CONFIGS).map(k=><option key={k} value={k}>{k}</option>)}
+     {Object.keys(CONTENT_FIELD_CONFIGS).map(k=><option key={k} value={k}>{k==="articles"?(ar?"الكيفيات (articles)":"How-tos (articles)"):k}</option>)} {/* show articles as How-tos */}
    </select>
   </div>
   {err && <div className="form-error">{err}</div>}
@@ -1148,7 +1222,7 @@ function Footer({ar}){
  const { settings } = useData(); const footerSet = settings.footer||{};
  const footerTagline = footerSet[ar?"tagline_ar":"tagline_en"];
  const footerEmail = footerSet.email || "hello@node.sa";
- return <footer><div className="footer-main"><div className="footer-brand"><Logo/><h3>نـــود <span>|</span> NODE</h3><p>{footerTagline || (ar?"مبادرة علمية وتقنية تربط الفيزياء بالتقنية والتطبيقات العملية.":"A scientific and technology initiative connecting physics, technology and practical applications.")}</p></div><div><b>{ar?"استكشف":"Explore"}</b><Link to="/about">{ar?"عن نـــود":"About"}</Link><Link to="/workshops">{ar?"الورش":"Workshops"}</Link><Link to="/labs">{ar?"المعامل":"Labs"}</Link><Link to="/knowledge">{ar?"المعرفة":"Knowledge"}</Link></div><div><b>{ar?"المجتمع":"Community"}</b><Link to="/community">{ar?"انضم":"Join"}</Link><Link to="/events">{ar?"الفعاليات":"Events"}</Link><Link to="/team">{ar?"الفريق":"Team"}</Link><Link to="/contact">{ar?"تواصل":"Contact"}</Link></div><div><b>{ar?"الحساب":"Account"}</b><Link to="/login">{ar?"تسجيل الدخول":"Log in"}</Link><span className="muted">{footerEmail}</span></div></div><div className="footer-bottom"><span>© 2026 NODE</span><span>{ar?"Physics × Technology × Application":"Physics × Technology × Application"}</span></div></footer>}
+ return <footer><div className="footer-main"><div className="footer-brand"><Logo/><h3>نـــود <span>|</span> NODE</h3><p>{footerTagline || (ar?"مبادرة تقنية تواكب التقنيات الحديثة وتبسّطها للناس.":"A technology initiative that keeps up with new technology and makes it simple for people.")}</p></div><div><b>{ar?"استكشف":"Explore"}</b><Link to="/about">{ar?"عن نـــود":"About"}</Link><Link to="/workshops">{ar?"الورش":"Workshops"}</Link><Link to="/labs">{ar?"المعامل":"Labs"}</Link><Link to="/knowledge">{ar?"الكيفيات":"How-tos"}</Link></div><div><b>{ar?"المجتمع":"Community"}</b><Link to="/community">{ar?"انضم":"Join"}</Link><Link to="/events">{ar?"الفعاليات":"Events"}</Link><Link to="/team">{ar?"الفريق":"Team"}</Link><Link to="/contact">{ar?"تواصل":"Contact"}</Link></div><div><b>{ar?"الحساب":"Account"}</b><Link to="/login">{ar?"تسجيل الدخول":"Log in"}</Link><span className="muted">{footerEmail}</span></div></div><div className="footer-bottom"><span>© 2026 NODE</span><span>{ar?"Discover × Try × Share":"Discover × Try × Share"}</span></div></footer>}
 
 function App(){
   return <AuthProvider><DataProvider><BrowserRouter><Layout/></BrowserRouter></DataProvider></AuthProvider>;
