@@ -23,3 +23,5 @@ html[dir="ltr"] .journey:before{left:41px;right:auto}html[dir="ltr"] .date-block
 .guide-shot{margin:8px 0 28px;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#1a1a1a} /* screenshot frame */
 .guide-shot img{display:block;width:100%;height:auto} /* screenshot fills the column */
 .guide-shot figcaption{background:var(--cream);color:var(--muted);font-size:13px;padding:10px 14px;border-top:1px solid var(--border)} /* caption under the screenshot */
+.guide-body a{color:#9A5E22;font-weight:700;text-decoration:underline;text-underline-offset:3px;unicode-bidi:isolate} /* links inside how-tos */
+.guide-body a:hover{color:var(--navy)} /* link hover colour */

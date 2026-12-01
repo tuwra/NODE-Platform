@@ -470,6 +470,21 @@ function GuideDetails({ar}){ // one how-to page at /knowledge/:id
  </PageShell>
 } // end GuideDetails
 
+// Turn "[label](https://...)" and bare "https://..." inside a line into clickable links. // no raw HTML, so it stays safe
+function renderInline(text){ // text is one line of guide text
+ const parts=[]; // pieces of plain text and links
+ const re=/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|(https?:\/\/[^\s)،]+)/g; // markdown link or bare URL
+ let last=0, m; // last = where the previous match ended
+ while((m=re.exec(text))){ // go through every link in the line
+  if(m.index>last) parts.push(text.slice(last,m.index)); // plain text before the link
+  const href=m[2]||m[3]; // the link address
+  parts.push(<a key={m.index} href={href} target="_blank" rel="noopener noreferrer" dir="ltr">{m[1]||m[3]}</a>); // the clickable link
+  last=re.lastIndex; // continue after this link
+ } // end loop
+ if(last<text.length) parts.push(text.slice(last)); // plain text after the last link
+ return parts; // array React can render
+} // end renderInline
+
 // Render the simple guide format as safe React elements (no raw HTML). // "## " heading, "1. " step, "- " point, ``` code
 function renderGuideBody(text){ // text is the guide body string
  const out=[]; // finished elements
@@ -477,9 +492,9 @@ function renderGuideBody(text){ // text is the guide body string
  let para=[], steps=[], points=[], code=null; // blocks being collected
  let stepNo=0; // last step number, so numbering continues after a code box
  const flush=()=>{ // close any open paragraph or list
-  if(para.length){out.push(<p key={out.length}>{para.join(" ")}</p>);para=[];} // paragraph
-  if(steps.length){const first=stepNo-steps.length+1;out.push(<ol key={out.length} className="guide-steps" start={first} style={{counterReset:`step ${first-1}`}}>{steps.map((t,i)=><li key={i}>{t}</li>)}</ol>);steps=[];} // numbered steps, continuing the count
-  if(points.length){out.push(<ul key={out.length} className="guide-points">{points.map((t,i)=><li key={i}>{t}</li>)}</ul>);points=[];} // bullet points
+  if(para.length){out.push(<p key={out.length}>{renderInline(para.join(" "))}</p>);para=[];} // paragraph with links
+  if(steps.length){const first=stepNo-steps.length+1;out.push(<ol key={out.length} className="guide-steps" start={first} style={{counterReset:`step ${first-1}`}}>{steps.map((t,i)=><li key={i}>{renderInline(t)}</li>)}</ol>);steps=[];} // numbered steps, continuing the count
+  if(points.length){out.push(<ul key={out.length} className="guide-points">{points.map((t,i)=><li key={i}>{renderInline(t)}</li>)}</ul>);points=[];} // bullet points
  }; // end flush
  for(const raw of lines){ // go through every line
   const line=raw.trimEnd(); // drop trailing spaces
