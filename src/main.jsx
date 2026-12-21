@@ -121,7 +121,7 @@ function Layout(){
   const nav=[
     ["/",ar?"الرئيسية":"Home"],["/about",ar?"عن نـــود":"About"],["/workshops",ar?"الورش":"Workshops"],
     ["/courses",ar?"الدورات":"Courses"],
-    ["/projects",ar?"المشاريع":"Projects"],["/events",ar?"الفعاليات":"Events"],["/knowledge",ar?"الكيفيات":"How-tos"],
+    ["/projects",ar?"المشاريع":"Projects"],["/events",ar?"الفعاليات":"Events"],["/knowledge",ar?"الكيفيات":"How-tos"],["/labs",ar?"المعمل":"Lab"],
     ["/community",ar?"المجتمع":"Community"],["/team",ar?"الفريق":"Team"],["/contact",ar?"تواصل معنا":"Contact"],
     ...sections.filter(s=>s.is_published).sort((a,b)=>a.sort_order-b.sort_order).map(s=>[`/s/${s.slug}`, ar?s.nav_label_ar:s.nav_label_en]),
   ];
@@ -219,7 +219,6 @@ function Home({ar}){
 
   <section className="section"><SectionTitle ar={ar} eyebrow={ar?"الورش القادمة":"UPCOMING WORKSHOPS"} title={ar?"تعلم بالتجربة.":"Learn by doing."}/><WorkshopGrid ar={ar} items={workshops.slice(0,3)} booked={booked}/><div className="center"><Link className="text-link" to="/workshops">{ar?"عرض جميع الورش":"View all workshops"} <ArrowLeft size={16}/></Link></div></section>
 
-  <section className="section labs-home"><SectionTitle ar={ar} eyebrow={ar?"المعامل":"THE LABS"} title={ar?"مكان تتحول فيه الفكرة إلى تجربة.":"Where ideas become experiments."}/><div className="lab-grid">{labs.map((l)=><LabCard key={l.id} lab={l} ar={ar}/>)}</div></section>
 
   <section className="section cta"><div className="cta-box"><Logo/><div><span className="eyebrow">{ar?"مجتمع نـــود":"NODE COMMUNITY"}</span><h2>{ar?"كن جزءًا من الشبكة.":"Become part of the network."}</h2><p>{ar?"انضم إلى مجتمع يهتم بالعلم والتقنية، وشارك في الورش والتجارب والمشاريع.":"Join a community interested in science and technology and take part in workshops, experiments and projects."}</p></div><Link className="btn primary" to="/community">{ar?"انضم الآن":"Join now"} <ArrowLeft size={18}/></Link></div></section>
  </div>
