@@ -122,7 +122,7 @@ function Layout(){
     ["/",ar?"الرئيسية":"Home"],["/about",ar?"عن نـــود":"About"],["/workshops",ar?"الورش":"Workshops"],
     ["/courses",ar?"الدورات":"Courses"],
     ["/projects",ar?"المشاريع":"Projects"],["/events",ar?"الفعاليات":"Events"],["/knowledge",ar?"الكيفيات":"How-tos"],["/labs",ar?"المعمل":"Lab"],
-    ["/community",ar?"المجتمع":"Community"],["/team",ar?"الفريق":"Team"],["/contact",ar?"تواصل معنا":"Contact"],
+    ["/community",ar?"المجتمع":"Community"],["/team",ar?"الفريق":"Team"],["/brand",ar?"الهوية":"Brand"],["/contact",ar?"تواصل معنا":"Contact"],
     ...sections.filter(s=>s.is_published).sort((a,b)=>a.sort_order-b.sort_order).map(s=>[`/s/${s.slug}`, ar?s.nav_label_ar:s.nav_label_en]),
   ];
   return <div className="app">
@@ -157,6 +157,7 @@ function Layout(){
       <Route path="/knowledge/:id" element={<GuideDetails ar={ar}/>}/>
       <Route path="/community" element={<Community ar={ar}/>}/>
       <Route path="/team" element={<Team ar={ar}/>}/>
+      <Route path="/brand" element={<Brand ar={ar}/>}/>
       <Route path="/achievements" element={<Achievements ar={ar}/>}/>
       <Route path="/labs" element={<Labs ar={ar}/>}/>
       <Route path="/labs/experiment/:id" element={<LabExperimentView ar={ar}/>}/>
@@ -304,6 +305,41 @@ function VideoPlayer({url}){
  </div>
 }
 
+function LessonQuiz({quiz,ar}){
+ const [answers,setAnswers]=useState({});
+ const [submitted,setSubmitted]=useState(false);
+ const score = quiz.reduce((n,q,i)=> n + (answers[i]===q.correct?1:0), 0);
+ function pick(i,oi){ if(submitted) return; setAnswers({...answers,[i]:oi}) }
+ function retry(){ setAnswers({}); setSubmitted(false) }
+ return <div className="form-card" style={{marginTop:12,background:"var(--cream)"}}>
+   <h4 style={{margin:"0 0 10px"}}><ListChecks size={16} style={{verticalAlign:"middle",marginInlineEnd:6}}/>{ar?"اختبار سريع على الدرس":"Quick lesson quiz"}</h4>
+   {quiz.map((q,i)=><div key={i} style={{marginBottom:14}}>
+     <b style={{fontSize:14}}>{i+1}. {ar?q.q_ar:q.q_en}</b>
+     <div style={{display:"flex",flexDirection:"column",gap:6,marginTop:8}}>
+       {(q.options||[]).map((opt,oi)=>{
+         const picked = answers[i]===oi;
+         const showState = submitted && picked;
+         const isRight = oi===q.correct;
+         return <label key={oi} style={{display:"flex",alignItems:"center",gap:8,fontSize:14,
+           color: submitted ? (isRight ? "var(--navy)" : (showState ? "#b3261e" : undefined)) : undefined}}>
+           <input type="radio" name={`lq${i}`} checked={picked} disabled={submitted} onChange={()=>pick(i,oi)}/>
+           {opt}
+           {submitted && isRight && <CheckCircle2 size={15} color="var(--navy)"/>}
+           {submitted && showState && !isRight && <X size={15} color="#b3261e"/>}
+         </label>
+       })}
+     </div>
+     {submitted && (ar?q.why_ar:q.why_en) && <p style={{fontSize:13,color:"var(--muted)",marginTop:6}}>{ar?q.why_ar:q.why_en}</p>}
+   </div>)}
+   {!submitted
+     ? <button className="btn primary" disabled={Object.keys(answers).length<quiz.length} onClick={()=>setSubmitted(true)}>{ar?"تحقق من إجاباتي":"Check my answers"}</button>
+     : <div style={{display:"flex",alignItems:"center",gap:12,flexWrap:"wrap"}}>
+         <span className="tag">{ar?`نتيجتك: ${score}/${quiz.length}`:`Score: ${score}/${quiz.length}`}</span>
+         <button className="btn ghost" onClick={retry}>{ar?"إعادة المحاولة":"Try again"}</button>
+       </div>}
+ </div>
+}
+
 function CourseDetails({ar}){
  const {id}=useParams();
  const { courses, loading } = useData();
@@ -363,6 +399,7 @@ function CourseDetails({ar}){
           </label>
         </div>
         <VideoPlayer url={l.video_url}/>
+        {!!(l.quiz&&l.quiz.length) && <LessonQuiz quiz={l.quiz} ar={ar}/>}
       </div>)}
 
       {!!quiz.length && <div className="form-card">
@@ -567,6 +604,59 @@ function LabExperimentView({ar}){
   </div>
   <p style={{maxWidth:1200,margin:"18px auto 0",padding:"0 25px",color:"var(--muted)",fontSize:11}}>{ar?"المحاكاة تعمل عبر منصة Wokwi المجانية — اضغط زر التشغيل (▶) داخل الإطار لبدء المحاكاة.":"The simulation runs on the free Wokwi platform — press the play (▶) button inside the frame to start it."}</p>
  </PageShell>
+}
+
+function Brand({ar}){
+  const files=[
+    {title:ar?"الشعار الأفقي — كحلي":"Horizontal logo — Navy",bg:"var(--cream)",mark:"#2D3B52",border:true,svg:"/brand/logo-horizontal-navy.svg",png:"/brand/logo-horizontal-navy.png"},
+    {title:ar?"الشعار الأفقي — أبيض":"Horizontal logo — White",bg:"var(--navy)",mark:"#F6F2EC",svg:"/brand/logo-horizontal-white.svg",png:"/brand/logo-horizontal-white.png"},
+    {title:ar?"الرمز وحده — كحلي":"Mark only — Navy",bg:"var(--cream)",mark:"#2D3B52",border:true,svg:"/brand/mark-navy.svg",png:"/brand/mark-navy.png"},
+    {title:ar?"الرمز وحده — أبيض":"Mark only — White",bg:"var(--navy)",mark:"#F6F2EC",svg:"/brand/mark-white.svg",png:"/brand/mark-white.png"},
+  ];
+  const colors=[
+    {name:ar?"كريمي":"Cream",hex:"#F6F2EC",text:"#2D3B52"},
+    {name:ar?"كحلي":"Navy",hex:"#2D3B52",text:"#F6F2EC"},
+    {name:ar?"كحلي غامق":"Deep Navy",hex:"#1E2838",text:"#F6F2EC"},
+    {name:ar?"كهرماني":"Amber",hex:"#C17F3A",text:"#1E2838"},
+    {name:ar?"كهرماني غامق":"Deep Amber",hex:"#9A5E22",text:"#F6F2EC"},
+  ];
+  return <PageShell ar={ar} eyebrow={ar?"الهوية البصرية":"BRAND IDENTITY"} title={ar?"هوية نـــود":"NODE Identity"} intro={ar?"الشعار، الألوان، والخطوط — كل اللي تحتاجه لتصمم باسم نـــود، بملف واحد تقدر تحمّله.":"Logo, colors and type — everything you need to design for NODE, in one downloadable file."}>
+    <div className="center"><a className="btn primary" href="/brand/node-brand-guide.pdf" download><Download size={18}/>{ar?"تحميل الدليل الكامل (PDF)":"Download the full guide (PDF)"}</a></div>
+    <section className="section compact">
+      <SectionTitle ar={ar} eyebrow={ar?"ملفات الشعار":"LOGO FILES"} title={ar?"حمّل الشعار":"Download the logo"}/>
+      <div className="project-grid">
+        {files.map(f=><div className="project-card" key={f.svg}>
+          <div className="project-art" style={{background:f.bg,border:f.border?"1px solid var(--border)":"none"}}>
+            <svg viewBox="0 0 100 90" style={{width:90,height:81,position:"relative",zIndex:1}} aria-hidden="true">
+              <g stroke={f.mark} strokeWidth="5.5" strokeLinecap="round">
+                <line x1="12" y1="12" x2="88" y2="12"/><line x1="12" y1="12" x2="50" y2="78"/><line x1="88" y1="12" x2="50" y2="78"/>
+              </g>
+              <circle cx="12" cy="12" r="11" fill={f.mark}/><circle cx="88" cy="12" r="11" fill={f.mark}/><circle cx="50" cy="78" r="11" fill="#C17F3A"/>
+            </svg>
+          </div>
+          <div style={{padding:"22px 25px"}}>
+            <h3 style={{fontSize:19,margin:"0 0 10px"}}>{f.title}</h3>
+            <div style={{display:"flex",gap:16}}>
+              <a className="text-link" href={f.svg} download>SVG</a>
+              <a className="text-link" href={f.png} download>PNG</a>
+            </div>
+          </div>
+        </div>)}
+      </div>
+    </section>
+    <section className="section compact">
+      <SectionTitle ar={ar} eyebrow={ar?"ألوان الهوية":"BRAND COLORS"} title={ar?"لوحة الألوان":"Color palette"}/>
+      <div className="goal-grid">
+        {colors.map(c=><div className="goal" style={{background:c.hex}} key={c.hex}>
+          <b style={{color:c.text}}>{c.name}</b>
+          <p dir="ltr" style={{fontFamily:"ui-monospace,Menlo,monospace",color:c.text,opacity:.85,marginTop:8}}>{c.hex}</p>
+        </div>)}
+      </div>
+    </section>
+    <p className="center" style={{color:"var(--muted)",fontSize:13}}>
+      {ar?"تفاصيل أوسع (المساحة الآمنة، أصغر مقاس، الاستخدام الخاطئ، نسب الألوان) موجودة داخل ملف الـ PDF.":"Fuller rules (safe spacing, minimum size, misuse, color ratios) are inside the PDF."}
+    </p>
+  </PageShell>
 }
 
 function Contact({ar}){
@@ -853,10 +943,10 @@ function AdminCourses({ar}){
  async function refetchBoth(){ await Promise.all([reload(), refetchPublic()]) }
 
  function startNew(){ setEditing({ row: emptyCourseRow(), isNew:true }) }
- function startEdit(item){ setEditing({ row: { ...item, lessons:[...(item.lessons||[])], quiz:(item.quiz||[]).map(q=>({...q,options:[...(q.options||[])]})) }, isNew:false }) }
+ function startEdit(item){ setEditing({ row: { ...item, lessons:(item.lessons||[]).map(l=>({...l,quiz:(l.quiz||[]).map(q=>({...q,options:[...(q.options||[])]}))})), quiz:(item.quiz||[]).map(q=>({...q,options:[...(q.options||[])]})) }, isNew:false }) }
  function updateRow(patch){ setEditing(e=>({...e,row:{...e.row,...patch}})) }
  function updateLesson(i,patch){ const lessons=[...editing.row.lessons]; lessons[i]={...lessons[i],...patch}; updateRow({lessons}) }
- function addLesson(){ updateRow({lessons:[...editing.row.lessons,{title_ar:"",title_en:"",video_url:""}]}) }
+ function addLesson(){ updateRow({lessons:[...editing.row.lessons,{title_ar:"",title_en:"",video_url:"",quiz:[]}]}) }
  function removeLesson(i){ updateRow({lessons: editing.row.lessons.filter((_,x)=>x!==i)}) }
  function updateQuestion(i,patch){ const quiz=[...editing.row.quiz]; quiz[i]={...quiz[i],...patch}; updateRow({quiz}) }
  function addQuestion(){ updateRow({quiz:[...editing.row.quiz,{q_ar:"",q_en:"",options:["",""],correct:0}]}) }
@@ -864,6 +954,14 @@ function AdminCourses({ar}){
  function updateOption(qi,oi,val){ const quiz=[...editing.row.quiz]; const options=[...quiz[qi].options]; options[oi]=val; quiz[qi]={...quiz[qi],options}; updateRow({quiz}) }
  function addOption(qi){ const quiz=[...editing.row.quiz]; quiz[qi]={...quiz[qi],options:[...quiz[qi].options,""]}; updateRow({quiz}) }
  function removeOption(qi,oi){ const quiz=[...editing.row.quiz]; const options=quiz[qi].options.filter((_,x)=>x!==oi); const correct = quiz[qi].correct>=options.length?0:quiz[qi].correct; quiz[qi]={...quiz[qi],options,correct}; updateRow({quiz}) }
+
+ /* per-lesson quiz CRUD — mirrors the course-level quiz functions above but scoped to lessons[li].quiz */
+ function updateLessonQuestion(li,qi,patch){ const lessons=[...editing.row.lessons]; const quiz=[...(lessons[li].quiz||[])]; quiz[qi]={...quiz[qi],...patch}; lessons[li]={...lessons[li],quiz}; updateRow({lessons}) }
+ function addLessonQuestion(li){ const lessons=[...editing.row.lessons]; const quiz=[...(lessons[li].quiz||[]),{q_ar:"",q_en:"",options:["",""],correct:0}]; lessons[li]={...lessons[li],quiz}; updateRow({lessons}) }
+ function removeLessonQuestion(li,qi){ const lessons=[...editing.row.lessons]; const quiz=(lessons[li].quiz||[]).filter((_,x)=>x!==qi); lessons[li]={...lessons[li],quiz}; updateRow({lessons}) }
+ function updateLessonOption(li,qi,oi,val){ const lessons=[...editing.row.lessons]; const quiz=[...(lessons[li].quiz||[])]; const options=[...quiz[qi].options]; options[oi]=val; quiz[qi]={...quiz[qi],options}; lessons[li]={...lessons[li],quiz}; updateRow({lessons}) }
+ function addLessonOption(li,qi){ const lessons=[...editing.row.lessons]; const quiz=[...(lessons[li].quiz||[])]; quiz[qi]={...quiz[qi],options:[...quiz[qi].options,""]}; lessons[li]={...lessons[li],quiz}; updateRow({lessons}) }
+ function removeLessonOption(li,qi,oi){ const lessons=[...editing.row.lessons]; const quiz=[...(lessons[li].quiz||[])]; const options=quiz[qi].options.filter((_,x)=>x!==oi); const correct = quiz[qi].correct>=options.length?0:quiz[qi].correct; quiz[qi]={...quiz[qi],options,correct}; lessons[li]={...lessons[li],quiz}; updateRow({lessons}) }
 
  async function save(){
    setBusy(true); setSaveErr("");
@@ -915,7 +1013,24 @@ function AdminCourses({ar}){
       <label>{ar?"عنوان الدرس (عربي)":"Lesson title (AR)"}<input value={l.title_ar} onChange={e=>updateLesson(i,{title_ar:e.target.value})}/></label>
       <label>{ar?"عنوان الدرس (EN)":"Lesson title (EN)"}<input value={l.title_en} onChange={e=>updateLesson(i,{title_en:e.target.value})}/></label>
       <label>{ar?"رابط الفيديو (YouTube embed أو رابط mp4)":"Video URL (YouTube embed or mp4 link)"}<input value={l.video_url} onChange={e=>updateLesson(i,{video_url:e.target.value})} placeholder="https://www.youtube.com/embed/..."/></label>
-      <button className="btn ghost" onClick={()=>removeLesson(i)}><Trash2 size={14}/>{ar?"حذف الدرس":"Remove lesson"}</button>
+
+      <h4 style={{marginTop:14,marginBottom:8}}>{ar?"اختبار الدرس":"Lesson quiz"}</h4>
+      {(l.quiz||[]).map((q,qi)=><div key={qi} style={{border:"1px dashed #e3ddd2",borderRadius:10,padding:10,marginBottom:8}}>
+        <label>{ar?"السؤال (عربي)":"Question (AR)"}<input value={q.q_ar} onChange={e=>updateLessonQuestion(i,qi,{q_ar:e.target.value})}/></label>
+        <label>{ar?"السؤال (EN)":"Question (EN)"}<input value={q.q_en} onChange={e=>updateLessonQuestion(i,qi,{q_en:e.target.value})}/></label>
+        {q.options.map((opt,oi)=><div key={oi} style={{display:"flex",gap:8,alignItems:"center",marginBottom:6}}>
+          <input type="radio" name={`lq${i}_${qi}`} checked={q.correct===oi} onChange={()=>updateLessonQuestion(i,qi,{correct:oi})} title={ar?"الإجابة الصحيحة":"Correct answer"}/>
+          <input style={{flex:1}} value={opt} onChange={e=>updateLessonOption(i,qi,oi,e.target.value)} placeholder={ar?`خيار ${oi+1}`:`Option ${oi+1}`}/>
+          <button onClick={()=>removeLessonOption(i,qi,oi)} aria-label="remove option"><Trash2 size={14}/></button>
+        </div>)}
+        <button className="btn ghost" onClick={()=>addLessonOption(i,qi)}><Plus size={14}/>{ar?"إضافة خيار":"Add option"}</button>
+        <label style={{marginTop:8}}>{ar?"سبب الإجابة (عربي، اختياري)":"Why (AR, optional)"}<input value={q.why_ar||""} onChange={e=>updateLessonQuestion(i,qi,{why_ar:e.target.value})}/></label>
+        <label>{ar?"سبب الإجابة (EN، اختياري)":"Why (EN, optional)"}<input value={q.why_en||""} onChange={e=>updateLessonQuestion(i,qi,{why_en:e.target.value})}/></label>
+        <div style={{marginTop:8}}><button className="btn ghost" onClick={()=>removeLessonQuestion(i,qi)}><Trash2 size={14}/>{ar?"حذف السؤال":"Remove question"}</button></div>
+      </div>)}
+      <button className="btn ghost" onClick={()=>addLessonQuestion(i)}><Plus size={14}/>{ar?"إضافة سؤال لهذا الدرس":"Add question to this lesson"}</button>
+
+      <div style={{marginTop:14}}><button className="btn ghost" onClick={()=>removeLesson(i)}><Trash2 size={14}/>{ar?"حذف الدرس":"Remove lesson"}</button></div>
     </div>)}
     <button className="btn ghost" onClick={addLesson}><Plus size={14}/>{ar?"إضافة درس":"Add lesson"}</button>
 
@@ -1238,7 +1353,7 @@ function Footer({ar}){
  const { settings } = useData(); const footerSet = settings.footer||{};
  const footerTagline = footerSet[ar?"tagline_ar":"tagline_en"];
  const footerEmail = footerSet.email || "hello@node.sa";
- return <footer><div className="footer-main"><div className="footer-brand"><Logo/><h3>نـــود <span>|</span> NODE</h3><p>{footerTagline || (ar?"مبادرة تقنية تواكب التقنيات الحديثة وتبسّطها للناس.":"A technology initiative that keeps up with new technology and makes it simple for people.")}</p></div><div><b>{ar?"استكشف":"Explore"}</b><Link to="/about">{ar?"عن نـــود":"About"}</Link><Link to="/workshops">{ar?"الورش":"Workshops"}</Link><Link to="/labs">{ar?"المعامل":"Labs"}</Link><Link to="/knowledge">{ar?"الكيفيات":"How-tos"}</Link></div><div><b>{ar?"المجتمع":"Community"}</b><Link to="/community">{ar?"انضم":"Join"}</Link><Link to="/events">{ar?"الفعاليات":"Events"}</Link><Link to="/team">{ar?"الفريق":"Team"}</Link><Link to="/contact">{ar?"تواصل":"Contact"}</Link></div><div><b>{ar?"الحساب":"Account"}</b><Link to="/login">{ar?"تسجيل الدخول":"Log in"}</Link><span className="muted">{footerEmail}</span></div></div><div className="footer-bottom"><span>© 2026 NODE</span><span>{ar?"Discover × Try × Share":"Discover × Try × Share"}</span></div></footer>}
+ return <footer><div className="footer-main"><div className="footer-brand"><Logo/><h3>نـــود <span>|</span> NODE</h3><p>{footerTagline || (ar?"مبادرة تقنية تواكب التقنيات الحديثة وتبسّطها للناس.":"A technology initiative that keeps up with new technology and makes it simple for people.")}</p></div><div><b>{ar?"استكشف":"Explore"}</b><Link to="/about">{ar?"عن نـــود":"About"}</Link><Link to="/workshops">{ar?"الورش":"Workshops"}</Link><Link to="/labs">{ar?"المعامل":"Labs"}</Link><Link to="/knowledge">{ar?"الكيفيات":"How-tos"}</Link><Link to="/brand">{ar?"الهوية":"Brand"}</Link></div><div><b>{ar?"المجتمع":"Community"}</b><Link to="/community">{ar?"انضم":"Join"}</Link><Link to="/events">{ar?"الفعاليات":"Events"}</Link><Link to="/team">{ar?"الفريق":"Team"}</Link><Link to="/contact">{ar?"تواصل":"Contact"}</Link></div><div><b>{ar?"الحساب":"Account"}</b><Link to="/login">{ar?"تسجيل الدخول":"Log in"}</Link><span className="muted">{footerEmail}</span></div></div><div className="footer-bottom"><span>© 2026 NODE</span><span>{ar?"Discover × Try × Share":"Discover × Try × Share"}</span></div></footer>}
 
 function App(){
   return <AuthProvider><DataProvider><BrowserRouter><Layout/></BrowserRouter></DataProvider></AuthProvider>;
