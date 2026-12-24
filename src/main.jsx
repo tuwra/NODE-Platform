@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
+import React, { createContext, useContext, useEffect, useId, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Link, NavLink, Route, Routes, useNavigate, useParams } from "react-router-dom";
 import {
@@ -306,6 +306,7 @@ function VideoPlayer({url}){
 }
 
 function LessonQuiz({quiz,ar}){
+ const uid=useId(); // unique radio-group names, so several lesson quizzes on one page do not clash
  const [answers,setAnswers]=useState({});
  const [submitted,setSubmitted]=useState(false);
  const score = quiz.reduce((n,q,i)=> n + (answers[i]===q.correct?1:0), 0);
@@ -322,7 +323,7 @@ function LessonQuiz({quiz,ar}){
          const isRight = oi===q.correct;
          return <label key={oi} style={{display:"flex",alignItems:"center",gap:8,fontSize:14,
            color: submitted ? (isRight ? "var(--navy)" : (showState ? "#b3261e" : undefined)) : undefined}}>
-           <input type="radio" name={`lq${i}`} checked={picked} disabled={submitted} onChange={()=>pick(i,oi)}/>
+           <input type="radio" name={`${uid}-${i}`} checked={picked} disabled={submitted} onChange={()=>pick(i,oi)}/>
            {opt}
            {submitted && isRight && <CheckCircle2 size={15} color="var(--navy)"/>}
            {submitted && showState && !isRight && <X size={15} color="#b3261e"/>}
